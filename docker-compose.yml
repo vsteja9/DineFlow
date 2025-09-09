@@ -1,0 +1,18 @@
+# DineFlow/docker-compose.yml
+version: '3.8'
+
+services:
+  postgres_db:
+    image: postgres:14-alpine # Using a lightweight Alpine-based PostgreSQL image
+    restart: always           # Always restart the container if it stops
+    environment:              # Environment variables for PostgreSQL configuration
+      POSTGRES_DB: DineFlowDB
+      POSTGRES_USER: db-user-01
+      POSTGRES_PASSWORD: mysecretpassword # IMPORTANT: Choose a strong password!
+    ports:                    # Map container port 5432 to host port 5432
+      - "5432:5432"
+    volumes:                  # Persist data to avoid losing it when container is removed
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:              # Define the named volume for data persistence
